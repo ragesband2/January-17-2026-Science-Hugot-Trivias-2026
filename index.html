@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Hugot Trivias 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #f8d568;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: #4a6fa5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: #3a5a85;
+            transform: translateY(-2px);
+        }
+        
+        .voice-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        select {
+            padding: 8px;
+            border-radius: 5px;
+            background: #333;
+            color: white;
+            border: 1px solid #555;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        th {
+            background: rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .hugot-text {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .hugot-text:hover {
+            color: #f8d568;
+            transform: translateX(5px);
+        }
+        
+        .hugot-text.playing {
+            color: #4caf50;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .image-cell {
+            width: 80px;
+            height: 80px;
+        }
+        
+        .hugot-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: all 2s ease;
+            cursor: pointer;
+        }
+        
+        .hugot-image:hover {
+            filter: hue-rotate(180deg) saturate(2);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            transform: scale(1.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .page-btn:hover, .page-btn.active {
+            background: #4a6fa5;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Science Hugot Trivias 2026</h1>
+        <p class="subtitle">Klikin ang mga salita para marinig ang boses ng AI</p>
+    </header>
+    
+    <div class="container">
+        <div class="controls">
+            <div class="voice-selector">
+                <label for="voice-select">Piliin ang Boses:</label>
+                <select id="voice-select"></select>
+            </div>
+            <button id="stop-btn">Hinto ang Boses</button>
+            <button id="play-all-btn">I-play Lahat</button>
+        </div>
+        
+        <input type="text" class="search-box" id="search-box" placeholder="Maghanap ng hugot...">
+        
+        <div class="table-container">
+            <table id="hugot-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Science Hugot Trivia</th>
+                        <th>Larawan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Table rows will be generated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="pagination" id="pagination"></div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 Science Hugot Trivias. Lahat ng karapatan ay reserbado.</p>
+    </footer>
+
+    <script>
+        // All 103 Science Hugot Trivias
+        const hugotTrivias = [
+            "Pag sya nakipagbreak, ako makikipagbreak",
+            "Pag sya nangalunya, mangangabit na kami",
+            "Kung ex vs bago sya, bagong taon bagong ex na kami",
+            "Pag sya ginawa tayong tanga. Gawin natin syang tanga pabalik",
+            "Pag sya nambusted, busted natin sya",
+            "Pag sya nangalahati, mangalahati na tayo sa ere",
+            "Sya nang-iwan sa ere, marami pang bagong darating sa isla",
+            "Pag sya hindi imbitado sa party, hindi sya imbitado wasak sya",
+            "Pag sya hindi loyal, ayoko na sa 1 is to 1",
+            "Pag sya habol ng habol, may iba pa namang cards, slots, punta ka sa casino. Pick ko royal character, sila nayun lahat sila akin",
+            "Ang akin, akin ang aking party, mahal ko sila",
+            "Mahal ko mga girlfriends ko, mahal ko mga jowas ko, mahal ko mga kabit ko.",
+            "Pag may harang si ex na may third party. Hindi kita mahal. Polygamy mas better",
+            "Pagmay naiwan may matitira",
+            "Mahirap maraming ikot. Pero mas loyal kapag marami",
+            "The more the merrier",
+            "Kayang pagsabayin ang lahat kahit mahirap, basta may tiyaga lahat may nilaga",
+            "Pag ayaw nya sa monogamy at hindi parin makamove on si bigamy ng 1 is to 1. Matuto kang mangalahati, masaya pag marami gusto ko milyon, bilyon, trilyon",
+            "Hirap 1 is to 1 kapag may bago sa party. Alis ka na kasi cancer sa lipunan yan.",
+            "Pag na-shoot ko bola ko. Sila maghabol walang harang lahat single safe",
+            "Pagnabisto ako na may third party yan. Magmove on kayo kasi kung adultery kayo. Concubinage na kami",
+            "Ang third party hindi galit loyal pero hindi aalis. Ang tanga si ex pag-ayaw nya sa sila lang huwag ako dadami ex nya",
+            "Kaya mo ba mahalin lahat sa iisang bubong oo. Basta mahalaga hindi galit. At kung gusto mong ma-save yung friendship natin. Matuto kang mambabae habambuhay. Ayaw kong mang-agaw sa taong binigay lahat para sa taong hindi para sayo. Ang tawag dun pangangalunya.",
+            "Gusto ko mambabae habambuhay ang loyal utak. Mahirap man ang madami. Pero kapag ang babae nag 2 timer ang cheater loyal kabit ang nakipagbreak 1 is to 1 adultery sya tanga. Habol ka pa. Buntisin mo na ex yung boyfriend mo hindi ko anak yan Lalo ka na ex nanay ka na sa bucketlist. Mahal ko mga nanay's ko at pinaglalaban ko yun.",
+            "Sa mata ng simbahan bakit ka nambababae iniwan ko na yung monogamy at bigamy. Sobrang sakit. Ang gusto ko sila maghabol may care. Ang tunay na nagmamahal nangangabit sa lahat. Kung ayaw ni adultery sa 1 is to 1 sya tanga durog sya.",
+            "Diba catholic ka bakit marami kang asawa. Dahil sa pagod maghabol ng isa. Panahon na para subukan ang marami. Dahil sa takot pagdating ng panahon once namatay si ex sa sementeryo. Ang gagawin ko dadamihin ko na mga nanay at anak ko sa party.",
+            "Gusto ko magcheat mas loyal marami. Concubinage lahat ari-arian ko na. Balansehin nila nararamdaman ko. Basta walang kawawang isla. Pero pag pinakasalan si adultery file nako divorce papers sa mga yun. Wasak sya sa sementeryo. Hindi daw ako biological father. Maraming nanay mas better. Cheat si adultery break kita bahala diyan.",
+            "Damihin natin yung mga magagandang isda, chixs at maraming malalanding isda sa dagat. Kasi pagnaunahan ng iba. Nagsisi tanga sya hindi ko na mahal si adultery mahal ko si polygamy nanay. Ang adultery galit puso. Utak concubinage panalo.",
+            "Hirap kasi nakaharang kapag agawan ex vs. bagong isla. Hanap ako iba mas okay pa.",
+            "Si ex hindi tanggap sorry. Si polygamy tanggap sorry lahat loyal basta single safe.",
+            "Pag hindi na single yan. Isnob kaagad ayusin nya buhay nya. Malaki impact ng first love wala kang talo dyan.",
+            "Lahat first love ko. Lahat focus sakin. Balanse tumira tayo sa building para walang ex vs. bago.",
+            "Pagod na sya magmahal. Ayaw nya na sa 1 is to 1. Damihin natin jowa natin lahat sila akin. Friendzones ka ba lahat icommit.",
+            "Talo milyones mo kung isa lang damihin mo casino transformers mo para loyal ka sa lahat.",
+            "Ano gagawin mo isang kaibigan. Isang jowa lang. Tangina yung mga 1 is to 1 adultery kasi yun. Kung dadamihin mo jowa mo. Sana kaibigan mo parin sila ngayon.",
+            "Parang cancer sa lipunan. Once nagbreak inom ka one dose at a time. Marami ka ng jowa.",
+            "Sana all dadami girlfriends kung 1 is to 1 hindi kontrolado nararamdaman. Ang tawag sa monogamy tanga.",
+            "Nakipagbalikan si ex tapos ganito ang gaganti nya sakin. Tanga sya hayaan nyako maging masaya sa mga jowas ko. Kung ayaw nya sa 1 is to 1 edi huwag.",
+            "Pag sinabi nina ex na \"iwan mo na ba ako\" Bakit lagi ka nambababae\". Dahil ayaw ko may kaagaw sila sakin. Kung ayaw mo maniwala sa concubinage ayaw ko maniwala sa adultery.",
+            "Gg, sabit harang delikado, ayoko yun.",
+            "Focus ka sa akin. Lahat sila akin.",
+            "Pag nalaman kong may ginagawa kang kalokohan. Pass ako dyan. Hindi ko mahal si adultery mahal ko ang walang sabit. Polygamy kami maghahabol iwan na si pangangalunya.",
+            "Marami balanse. Kapag isa lang hindi balanse kasalanan nya na yun. Ayaw nya sa 1 is to 1. Damihin natin mga kabit natin.",
+            "Pag sinabi nina ex bakit ayaw mo na sa 1 is to 1. Ayaw mo na ba sakin. Hindi mo na ba ako mahal. Ayaw nya na e. Bahala sya sa buhay nya. Diba sabi ko loyal. Ang salitang mahal kita selosa yan. Ang mahal ko sila. Lahat focus sakin matibay maraming kabit iwan yung ayaw. Mangalunya sya kaya break na tayo.",
+            "Ayoko sa taong galit kapag may iba yan. Hanap ako iba.",
+            "Pag-ayaw nya na sa 1 is to 1 ayoko narin sa 1 is to 1.",
+            "Sirang plaka paulit-ulit break sa ex vs. bago nya. Hiwalayan si monogamy focus sa polygamy.",
+            "Sila ang missing puzzles ko",
+            "Hindi ka bitter mapait lang lasa mo kaya huwag kang tanga.",
+            "Makipagkaibigan ka lang sa lahat ng mga loyal at single. Kapag taken alis ka na maling tao nayan adultery. Kung ako yun. Jowain ko na sila. Para kapag walang harang. First love na sila lahat focus sakin.",
+            "Ang tunay na nagmamahal naghihintay magparami ng kabit pero kapag nagmadali 1 is to 1 ayoko na.",
+            "Hirap pala kapag may boyfriend noh? Kasi kung cheat ka ba? Cheat narin ako.",
+            "Kung ayaw nyang maniwala sa trust. Ayaw ko maniwala sa adultery. Mag-inggat ka sa mga ex. Mas maraming pakboy dun.",
+            "Mahal mo pa ba si pangangalunya hindi na. Mahal ko mga asawa ko oo. Walang kasalanan ang may harang. Ang kasalanan is hanggang friends walang forever. Palitan ko nayan kasi may third party nayan.",
+            "Bigyan mo ako ng trilyong jowas na walang iwang nagseselosan. Kung gusto mong mabuhay ng matagal lahat jowain na.",
+            "Kung gusto mong makipagkaibigan sa mga babae. Ang loyal mahal ko sila ang hindi loyal mahal kita may third party nayan. Mambabae ka na habambuhay pero kung may iba. F.O. na tayo malinaw!",
+            "Ayaw kong makipagkaibigan sa babaeng monogamous. Ako makikipagbreak ang loyal polygamy lahat ikot ko. Sila maghabol iwan si adultery taken polygamy.",
+            "Mamili ka sa isa si ex ba or ako. Hanap ako selos tanga. Mahal ko mga jowas ko. Kung hindi nyoko mahal. Tanggap ko na ayaw nyo 1 is to 1 edi mahal ko sila.",
+            "Ang loyal nambabae pero di loyal nanlalaki ilang beses break. Ang tawag sa ex tanga.",
+            "Sila maghabol one is to many. Kapag 1 is to 1 habol ng habol break na tayo may iba yan.",
+            "Jowain at pakasalan mo na silang lahat sa isla. Kasi kung may third party yan. Masakit iwan si ex hanap ako iba.",
+            "Ang loyal mahal ko sila pero ang hindi loyal 1 is to 1.",
+            "Kapag nakipagbreak ang 1 is to 1 damihin natin mga jowa sa isla.",
+            "Ang loyal kabit ang hindi loyal nangangalunya.",
+            "Ang loyal mangalahati maraming jowa ang hindi loyal hindi mangalahati ex na may third party ang tawag sayo tanga.",
+            "Ang tanga adultery ang hindi tanga concubinage.",
+            "Kung ayaw mo sa 1 is to 1 maghiwalay na tayo. Asa ka marami jowa ok nayun.",
+            "Yung ex ko may iba. Sayo na si third party huwag mo nako mahalin. Yoko magstick to 1 mahal ko sila. Bahala ka na dyan.",
+            "Ang dami mo namang nanay. Ako ba hindi mo na mahal. Immature mo kung gusto mo ayaw mahal ko kabit ko bahala ka na.",
+            "Bakit wala kang mga babaeng kaibigan. Mahal ko sila bahala ka na dyan. Kung gusto mo ng away. Iwan si ex focus sa bago.",
+            "May iba akong mahal. Ano naman mahal ko sila kaya please lang maging faithful ka. Lahat ng pinahirapan ko sa kanila yun pati sayo.",
+            "Sharing is caring matuto kang mangahalahati kung gusto mo ng trust. Matuto kang magbigay hindi yung puro ako nalang.",
+            "Ang monogamy break up masakit. Ang polygamy may iba pa dyan kung ayaw mo na tanga ka sayo na si ex mong may iba na. Putangina mo mahalin mo sarili mo. Sa pangangalunya mo huwag ako.",
+            "Ayoko na sa monogamy nakakaumay puro nanlalaki, break. Mambabae lahat loyal kahit ayaw nya. Sila maghabol walang harang para hindi tayo mag-away sa third party.",
+            "Ang adultery kasi cheating may harang. Kapag natuto tayong mangabit sa lahat ng mga isla. Lahat ng cheating all first love pagmamay-ari ko na.",
+            "Ang monogamy sementeryo bagsak. Ang polygamy buhay.",
+            "Okay lang kung friends. Pero kung seryosohan mahal ko sila. Walang sabit pag-ako nabisto nyo. Iwan ko kayo hanap ako iba.",
+            "Ang iyakin adultery ang hindi iyakin kabit.",
+            "Ayusin mo buhay mo. Kung gusto nyo ma-save yung friendships natin matuto tayong mambabae.",
+            "Pagsinabi ng parents nila monogamy daw pwede break gusto mo. Polygamy mas better mahal ko sila lahat akin akin.",
+            "Ang move on kabit loyal lahat imbitado pero kapag nangalunya hindi imbitado may kawawang isla hindi ko na mahal yung mga yun. Break kamo edi break na tayo.",
+            "Huwag mo ngako kausapin may third party na yan tapos gusto mo 1 is to 1. Bahala ka kasi kung mangangabit ako sa mga jowas ko hindi ka imbitado. Dun ka sa ex mong may saltik sa ulo.",
+            "May nangyari ba sayo ex ko na may third party. Ang sagot ko hindi kita mahal. Mahal ko mga kabit ko. Bahala ka sa buhay mo.",
+            "Hirap ng marriage lahat nalang pakasalan ko kasi kapag 1 is to 1 hindi invited pagcheat sya cheat narin ako the more the merrier.",
+            "Magalit si adultery hindi galit si concubinage loyal ang single.",
+            "Hindi mo maitatawag na relationship yan kung galit ka ayoko na kasi may third party nayan.",
+            "Matuto kang mangalahati at matuto kang maglandi ng maraming jowa.",
+            "Dadami ex sa isla. Dadami jowa sa dagat.",
+            "Ayoko ng away para hindi tayo ex. Maraming kaibigan maraming jowa.",
+            "Kung ayaw mo mangabit edi huwag marami pa naman diyan. Mangalunya ka kay third party pag sya nagpakamatay dahil nagbreak kayo. Break na tayo.",
+            "Ang loyal maraming timer kabet. Pero ang hindi loyal pangangalunya nag 2 timer sya si ex pa ba or si rebound. Tanga sya ayoko na sa 1 is to 1.",
+            "Iba pala feeling kapag past noh. Hindi na sya yun ibang tao na plus may third party pa. Hanap ako iba. Marami akong jowa tanga si ex.",
+            "Masarap pala sa feeling ng maraming kabet noh loyal walang adultery.",
+            "Ang kabet loyal kahit maliit na kasalanan. Titibay tayo pero si pangangalunya bahala kayo mag-away. Kung ayaw nyo maging masaya ako sa mga kabet ko at selosa pa. Ayoko na sa monogamy. Lagi nalang tayo nag-aaway wasak ka na.",
+            "Mahal ka nila. Mahal ko kayong lahat. Kahit mahirap pero kailangan ko maraming reyna kapag may sabit at biktima ako ng rebound. Kasalanan nila yun kasi ang first loves ko sila lang walang iba.",
+            "Mahal nyoko diba. Pwes ipatupad ang polygamy law sa pilipinas ngayon din.",
+            "Ang totoong mga kaibigan kabet. Ang maling kaibigan pangangalunya.",
+            "Kung loyal ako sana loyal kayong lahat sakin. Sana maalagaan natin yung friendships natin habambuhay kong iingatan yun till death do us part.",
+            "Madali masaktan sa umpisa. Pero madali magtiwala sa lahat.",
+            "Kung ex ko nagcheat sa monogamy. Huwag balikan ang monogamy. Mahal ko trilyon nating anak, trilyon kabet, trilyong nanay, at trilyong mga asawa ko.",
+            "Ang tunay na nagmamahal, nagpaparami ng asawa. Kung gusto mong dumami friends mambabae ka na. Ligawan mo na silang lahat.",
+            "Ang monogamy ay adultery nangalahati kaya polygamy walang harang panalo hindi wasak.",
+            "Ang loyal cheating kabet pero ang hindi loyal break nangalunya sya tanga sya mahal ko mga jowas ko ayoko na sa 1 is to 1."
+        ];
+
+        // Variables for pagination
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let filteredTrivias = [...hugotTrivias];
+        let voices = [];
+        let currentUtterance = null;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVoices();
+            populateTable();
+            setupPagination();
+            setupEventListeners();
+            
+            // Load voices when they're ready
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+        });
+
+        // Load available voices
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            const voiceSelect = document.getElementById('voice-select');
+            
+            // Clear existing options
+            voiceSelect.innerHTML = '';
+            
+            // Add available voices
+            voices.forEach((voice, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                
+                // Try to identify Filipino voices or English voices
+                if (voice.lang.includes('fil') || voice.lang.includes('tl') || voice.lang.includes('ph')) {
+                    option.textContent = `${voice.name} (Filipino)`;
+                    option.selected = true;
+                } else if (voice.lang.includes('en')) {
+                    option.textContent = `${voice.name} (English)`;
+                } else {
+                    option.textContent = `${voice.name} (${voice.lang})`;
+                }
+                
+                voiceSelect.appendChild(option);
+            });
+        }
+
+        // Populate the table with hugot trivias
+        function populateTable() {
+            const tableBody = document.querySelector('#hugot-table tbody');
+            tableBody.innerHTML = '';
+            
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = Math.min(startIndex + itemsPerPage, filteredTrivias.length);
+            
+            for (let i = startIndex; i < endIndex; i++) {
+                const row = document.createElement('tr');
+                
+                // Number cell
+                const numberCell = document.createElement('td');
+                numberCell.textContent = i + 1;
+                row.appendChild(numberCell);
+                
+                // Hugot text cell
+                const textCell = document.createElement('td');
+                const hugotText = document.createElement('span');
+                hugotText.className = 'hugot-text';
+                hugotText.textContent = filteredTrivias[i];
+                hugotText.dataset.index = i;
+                textCell.appendChild(hugotText);
+                row.appendChild(textCell);
+                
+                // Image cell
+                const imageCell = document.createElement('td');
+                imageCell.className = 'image-cell';
+                const hugotImage = document.createElement('img');
+                hugotImage.className = 'hugot-image';
+                hugotImage.src = `https://picsum.photos/seed/hugot${i}/80/80.jpg`;
+                hugotImage.alt = `Hugot Image ${i + 1}`;
+                imageCell.appendChild(hugotImage);
+                row.appendChild(imageCell);
+                
+                tableBody.appendChild(row);
+            }
+            
+            // Add click event to hugot texts
+            document.querySelectorAll('.hugot-text').forEach(element => {
+                element.addEventListener('click', function() {
+                    const index = this.dataset.index;
+                    speakText(filteredTrivias[index], this);
+                });
+            });
+        }
+
+        // Setup pagination
+        function setupPagination() {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            const totalPages = Math.ceil(filteredTrivias.length / itemsPerPage);
+            
+            // Previous button
+            const prevBtn = document.createElement('div');
+            prevBtn.className = 'page-btn';
+            prevBtn.textContent = '←';
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    populateTable();
+                    setupPagination();
+                }
+            });
+            pagination.appendChild(prevBtn);
+            
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('div');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    populateTable();
+                    setupPagination();
+                });
+                pagination.appendChild(pageBtn);
+            }
+            
+            // Next button
+            const nextBtn = document.createElement('div');
+            nextBtn.className = 'page-btn';
+            nextBtn.textContent = '→';
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    populateTable();
+                    setupPagination();
+                }
+            });
+            pagination.appendChild(nextBtn);
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Stop button
+            document.getElementById('stop-btn').addEventListener('click', () => {
+                window.speechSynthesis.cancel();
+                document.querySelectorAll('.hugot-text').forEach(el => {
+                    el.classList.remove('playing');
+                });
+            });
+            
+            // Play all button
+            document.getElementById('play-all-btn').addEventListener('click', () => {
+                let index = 0;
+                const playNext = () => {
+                    if (index < filteredTrivias.length) {
+                        const elements = document.querySelectorAll('.hugot-text');
+                        if (elements.length > 0) {
+                            speakText(filteredTrivias[index], elements[0]);
+                            index++;
+                            setTimeout(playNext, 3000); // Wait 3 seconds between trivias
+                        }
+                    }
+                };
+                playNext();
+            });
+            
+            // Search box
+            document.getElementById('search-box').addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                if (searchTerm === '') {
+                    filteredTrivias = [...hugotTrivias];
+                } else {
+                    filteredTrivias = hugotTrivias.filter(trivia => 
+                        trivia.toLowerCase().includes(searchTerm)
+                    );
+                }
+                
+                currentPage = 1;
+                populateTable();
+                setupPagination();
+            });
+        }
+
+        // Text to speech function
+        function speakText(text, element) {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            // Remove playing class from all elements
+            document.querySelectorAll('.hugot-text').forEach(el => {
+                el.classList.remove('playing');
+            });
+            
+            // Add playing class to current element
+            element.classList.add('playing');
+            
+            // Create a new utterance
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            
+            // Set the selected voice
+            const voiceSelect = document.getElementById('voice-select');
+            if (voices.length > 0 && voiceSelect.value !== '') {
+                currentUtterance.voice = voices[voiceSelect.value];
+            }
+            
+            // Set language to Filipino if possible
+            currentUtterance.lang = 'fil-PH';
+            
+            // Set speech parameters
+            currentUtterance.rate = 0.9; // Slightly slower for better comprehension
+            currentUtterance.pitch = 1.0;
+            currentUtterance.volume = 1.0;
+            
+            // Handle speech end event
+            currentUtterance.onend = () => {
+                element.classList.remove('playing');
+            };
+            
+            // Speak the text
+            window.speechSynthesis.speak(currentUtterance);
+        }
+    </script>
+</body>
+</html>
